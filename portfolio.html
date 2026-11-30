@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="portfolio-page">
+
+    <!-- PLAIN GREEN NAVIGATION BAR -->
+    <div class="portfolio-top-header">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html">My Video</a>
+            <a href="comments.html">Comments</a>
+        </nav>
+    </div>
+
+    <!-- PORTFOLIO BANNER & BUNTING -->
+    <div class="portfolio-header">
+        <div class="portfolio-banner">
+            <svg class="curved-title" viewBox="0 0 700 130">
+                <defs>
+                    <path id="title-curve" d="M 42,98 Q 350,140 700,91"/>
+                </defs>
+                <text>
+                    <textPath href="#title-curve" startOffset="50%" text-anchor="middle">
+                        Showcase Portfolio
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+        <div class="portfolio-bunting">
+            <span>▼</span>
+            <span>▼</span>
+            <span>▼</span>
+            <span>▼</span>
+            <span>▼</span>
+        </div>
+    </div>
+
+    <!-- OPEN SCRAPBOOK BOOK -->
+    <div class="portfolio-book">
+        <div class="book-flower">🌸</div>
+
+        <div class="book-page left-page">
+            <div class="portfolio-item">
+                <div class="portfolio-image">
+                    <img src="images/iot.png" alt="Internet of Things">
+                </div>
+                <h3>Internet of Things</h3>
+                <p>Hands-on projects and ideas around smart systems and modern technology</p>
+            </div>
+        </div>
+
+        <div class="book-spiral"></div>
+        <div class="book-corner-flower">🌷</div>
+
+        <div class="book-page right-page">
+            <div class="portfolio-mmd">
+                <div class="mmd-image">
+                    <img src="images/mmd.png" alt="Multimedia Design">
+                </div>
+                <h3>Multimedia Design</h3>
+                <p>Creative visual layouts, posters, and digital media designs</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO PRODUCTION (BOTTOM LEFT) -->
+    <div class="portfolio-bottom">
+        <div class="portfolio-paperclip">📎</div>
+
+        <h3>Video Production</h3>
+        <p>My video production and editing projects.</p>
+
+        <div class="portfolio-video">
+            <video controls playsinline preload="metadata">
+                <source src="videos/project1.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+        </div>
+    </div>
+
+    <!-- AR PROJECT (BOTTOM RIGHT) -->
+    <div class="portfolio-green">
+        <div class="green-tape"></div>
+
+        <div class="green-content">
+            <div class="green-image">
+                <video controls playsinline preload="metadata">
+                    <source src="videos/videoAR.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+            </div>
+
+            <h3>AR Project</h3>
+            <p>Augmented Reality project showcase.</p>
+        </div>
+    </div>
+
+</body>
+</html>

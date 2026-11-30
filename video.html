@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Video — Spin Wheel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Lilita+One&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="video-page">
+
+    <header class="portfolio-top-header video-header-bar">
+        <nav class="portfolio-nav">
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html" class="active">My Video</a>
+            <a href="comments.html">Comments</a>
+        </nav>
+    </header>
+
+    <main class="container video-main-container">
+        <div class="video-page-banner" aria-label="Page Title">
+            <div class="pink-scroll-banner">
+                <span class="scroll-curl scroll-curl-left" aria-hidden="true"></span>
+                <h1 class="my-video-swash-title">MY VIDEO</h1>
+                <span class="scroll-curl scroll-curl-right" aria-hidden="true"></span>
+            </div>
+        </div>
+
+        <div class="wheel-video-grid">
+
+            <!-- KIRI: SPIN WHEEL -->
+            <section class="wheel-card" aria-label="Category Spin Wheel">
+                <div class="wheel-pointer-top" aria-hidden="true">▼</div>
+
+                <div class="wheel-ring">
+                    <div class="category-wheel" id="categoryWheel"></div>
+                    <div class="wheel-hub" aria-hidden="true">
+                        <span>SPIN ME</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-spin-wheel" id="spinWheelBtn">SPIN THE WHEEL</button>
+                <p class="wheel-hint-text" id="wheelHintText">Click spin to pick a category?</p>
+            </section>
+
+            <!-- KANAN: PEMAIN VIDEO -->
+            <section class="video-stage-card" aria-label="Video Player">
+                <div class="video-stage-header">
+                    <h1 id="currentVideoTitle">Sports</h1>
+                    <p id="currentVideoDesc" class="video-activity-desc">Sports courts moment, teamwork and active training sport.</p>
+                </div>
+
+                <div class="video-player-box">
+                    <video id="categoryVideoPlayer" controls playsinline preload="metadata" src="videos/sports.mp4">
+                        Browser anda tidak menyokong pemain video HTML5.
+                    </video>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Sitti Nordia Abdul Sakul</p>
+    </footer>
+
+    <script>
+        (function () {
+            // UBAH "src" DI BAWAH IKUT NAMA FAIL SEBENAR DALAM FOLDER videos/ KAMU
+            
+            const CATEGORIES = [
+                {
+                    name: "Adventure",
+                    label: "ADVENTURE",
+                    color: "#F7B8CC",
+                    desc: "Outdoor trails, waterfall climbs, and fun nature exploration.",
+                    src: "videos/adventure.mp4"
+                },
+                {
+                    name: "Sports",
+                    label: "SPORTS",
+                    color: "#C4DDA8",
+                    desc: "Sports courts moment, teamwork and active training sport.",
+                    src: "videos/sports.mp4"
+                },
+                {
+                    name: "Usrah",
+                    label: "USRAH",
+                    color: "#F3E4A8",
+                    desc: "Warm sharing circles, reflection, and sisterhood moments.",
+                    src: "videos/usrah.mp4"
+                },
+                {
+                    name: "Food Hunting",
+                    label: "FOOD\nHUNTING",
+                    color: "#C9BBE6",
+                    desc: "Hunting tasty local spots, cafes, and sweet treats together.",
+                    src: "videos/foodhunting.mp4"
+                },
+                {
+                    name: "OOTD",
+                    label: "OOTD",
+                    color: "#B7DFEC",
+                    desc: "Outfit of the day looks, styling vibes, and casual snaps.",
+                    src: "videos/ootd.mp4"
+                },
+                {
+                    name: "Sunset Lover",
+                    label: "SUNSET\nLOVER",
+                    color: "#F2BEB0",
+                    desc: "Golden hour skies, beach views, and calm evening moments.",
+                    src: "videos/sunset.mp4"
+                },
+                {
+                    name: "Programming University",
+                    label: "PROGRAMMING\nUNIVERSITY",
+                    color: "#B8D8BA",
+                    desc: "Campus event and uni life.",
+                    src: "videos/programme.mp4"
+                }
+            ];
+
+           const wheelEl = document.getElementById("categoryWheel");
+            const spinBtn = document.getElementById("spinWheelBtn");
+            const hintEl = document.getElementById("wheelHintText");
+            const badgeEl = document.getElementById("currentCategoryBadge");
+            const titleEl = document.getElementById("currentVideoTitle");
+            const descEl = document.getElementById("currentVideoDesc");
+            const playerEl = document.getElementById("categoryVideoPlayer");
+
+            const count = CATEGORIES.length;
+            const sliceDeg = 360 / count;
+            let rotation = 0;
+            let spinning = false;
+
+            const stops = CATEGORIES.map((cat, i) => {
+                const start = i * sliceDeg;
+                const end = (i + 1) * sliceDeg;
+                return `${cat.color} ${start}deg ${end}deg`;
+            });
+            wheelEl.style.background = `conic-gradient(${stops.join(", ")})`;
+
+            CATEGORIES.forEach((cat, i) => {
+                const lbl = document.createElement("div");
+                lbl.className = "cat-wheel-label";
+                const midAngle = i * sliceDeg + sliceDeg / 2;
+                lbl.style.transform = `translate(-50%, -50%) rotate(${midAngle}deg) translateY(-120px) rotate(${-midAngle}deg)`;
+                lbl.innerHTML = cat.label.replace("\n", "<br>");
+                wheelEl.appendChild(lbl);
+            });
+
+            function activateCategory(index, autoPlay = false) {
+                const item = CATEGORIES[index];
+                if (badgeEl) badgeEl.textContent = item.name;
+                if (titleEl) titleEl.textContent = item.name;
+                if (descEl) descEl.textContent = item.desc;
+                if (hintEl) hintEl.textContent = `Selected category: ${item.name}`;
+                playerEl.src = item.src;
+                playerEl.load();
+                if (autoPlay) {
+                    playerEl.play().catch(() => {});
+                }
+            }
+
+            activateCategory(1, false);
+
+            spinBtn.addEventListener("click", () => {
+                if (spinning) return;
+                spinning = true;
+                spinBtn.disabled = true;
+                hintEl.textContent = "Spinning...";
+
+                const chosenIdx = Math.floor(Math.random() * count);
+                const centerDeg = chosenIdx * sliceDeg + sliceDeg / 2;
+                const targetMod = (360 - centerDeg) % 360;
+                const currMod = rotation % 360;
+                let diff = targetMod - currMod;
+                if (diff < 0) diff += 360;
+
+                rotation += 5 * 360 + diff;
+                wheelEl.style.transform = `rotate(${rotation}deg)`;
+
+                setTimeout(() => {
+                    activateCategory(chosenIdx, false);
+                    spinning = false;
+                    spinBtn.disabled = false;
+                }, 3600);
+            });
+        })();
+    </script>
+
+</body>
+</html>

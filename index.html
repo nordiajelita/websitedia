@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lilita+One&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <header>
+        <svg class="welcome-curve" viewBox="0 0 650 160">
+            <defs>
+                <path id="welcomePath" d="M 50,130 Q 325,-30 600,130" />
+            </defs>
+            <text>
+                <textPath href="#welcomePath" startOffset="50%" text-anchor="middle">
+                    Welcome to My World
+                </textPath>
+            </text>
+        </svg>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html">My Video</a>
+            <a href="comments.html">Comments</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION DI ATAS -->
+        <section class="hero">
+            <img src="images/Pink-Ribbon.png" class="decoration-ribbon" alt="">
+            <img src="images/Pink-Flower-Corner.png" class="decoration-flowers" alt="">
+
+            <div class="hero-text">
+                <h1>Hello, I'm Nordia Jelita</h1>
+                <p>
+                    I'm a third-year student in the Multimedia
+                    Technology programme at Universiti Malaysia
+                    Sabah, Labuan International Campus.
+
+                    This portfolio serves as a curated showcase
+                    of my academic projects, creative works, and
+                    technical skills developed throughout my studies.
+                    Beyond coursework, welcome to my little corner on
+                    the web, where creativity, campus life, and everyday
+                    moments come together. Every piece here reflects the ideas 
+                    I love experimenting with, the lessons learned along the way
+                    and the small memories that make university life meaningful. 
+                    You can also spin the video wheel to catch snippets of 
+                    my favourite moments in action. Feel free to explore my story,
+                    check out my projects and leave a note in the comments.
+                    Take your time looking around and enjoy the ride!
+                </p>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/profile.jpg" alt="Sitti Nordia Profile Picture" onerror="this.style.display='none'">
+            </div>
+        </section>
+
+        <!-- JADUAL (KIRI) & POLAROID TEMA MATCHA STRAWBERRY (KANAN) -->
+        <div class="schedule-friends-row">
+            <section class="schedule-section" id="schedule">
+                <div class="schedule-machine">
+                    <div class="schedule-slot"></div>
+
+                    <article class="receipt-paper">
+                        <header class="receipt-header">
+                            <h2>CLASS SCHEDULE</h2>
+                            <p class="receipt-subtitle">SEMESTER 1 2026/2027<br>MY TIMETABLE</p>
+                            <div class="receipt-divider"></div>
+                        </header>
+
+                        <table class="receipt-table">
+                            <thead>
+                                <tr>
+                                    <th>DAY</th>
+                                    <th>SUBJECT</th>
+                                    <th>TIME</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="day-col">MON</td>
+                                    <td>Multimedia Web<br>Programming</td>
+                                    <td class="time-col">8:00 am -<br>10:00 am</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Multimedia Web<br>Programming (Tutorial)</td>
+                                    <td class="time-col">2:00 pm -<br>4:00 pm</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Netball Training</td>
+                                    <td class="time-col">8:00 pm -<br>10:00 pm</td>
+                                </tr>
+                                <tr class="day-gap">
+                                    <td class="day-col">TUE</td>
+                                    <td>Augmented Reality<br>(Tutorial)</td>
+                                    <td class="time-col">9:00 am -<br>11:00 am</td>
+                                </tr>
+                                <tr class="day-gap">
+                                    <td class="day-col">WED</td>
+                                    <td>Video Graphic</td>
+                                    <td class="time-col">8:00 am -<br>10:00 am</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Netball Training</td>
+                                    <td class="time-col">8:00 pm -<br>10:00 pm</td>
+                                </tr>
+                                <tr class="day-gap">
+                                    <td class="day-col">THU</td>
+                                    <td>Video Graphic<br>(Tutorial)</td>
+                                    <td class="time-col">11:00 am -<br>1:00 pm</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Augmented Reality</td>
+                                    <td class="time-col">2:00 pm -<br>4:00 pm</td>
+                                </tr>
+                                <tr class="day-gap">
+                                    <td class="day-col">FRI</td>
+                                    <td>Principles of<br>Accounting</td>
+                                    <td class="time-col">8:00 am -<br>10:00 am</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Cybersecurity</td>
+                                    <td class="time-col">2:00 pm -<br>4:00 pm</td>
+                                </tr>
+                                <tr>
+                                    <td class="day-col"></td>
+                                    <td>Silat Training</td>
+                                    <td class="time-col">8:00 pm -<br>10:00 pm</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <footer class="receipt-footer">
+                            <div class="receipt-divider"></div>
+                            <div class="receipt-barcode" aria-hidden="true"></div>
+                            <p class="receipt-note">HAVE A GREAT CLASS DAY</p>
+                        </footer>
+
+                        <div class="receipt-zigzag" aria-hidden="true"></div>
+                    </article>
+                </div>
+            </section>
+
+           <!-- 10 POLAROID RAWAK TANPA PAPAN LATAR (TEMA MATCHA STRAWBERRY) -->
+            <div class="friends-floating-collage" aria-label="Sweet memories matcha strawberry polaroids">
+                <div class="scrapbook-top-note">🍓 My Buddy Uni 🍓</div>
+
+                <div class="polaroid-grid-random">
+                    <!-- 1 -->
+                    <figure class="polaroid-card p-1">
+                        <span class="tape-top tape-craft" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/gerupkita.png" alt="Memory 1"
+                                onload="this.parentElement.classList.add('has-photo')"
+                                onerror="this.parentElement.classList.remove('has-photo'); this.style.display='none';">
+                        </div>
+                        <span class="mini-sticker sticker-daisy" aria-hidden="true">🌼</span>
+                    </figure>
+
+                    <!-- 2 -->
+                    <figure class="polaroid-card p-2">
+                        <span class="wire-clip" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/iotproject.png" alt="Memory 2" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                    </figure>
+
+                    <!-- Nota 1 -->
+                    <div class="scrap-note note-right-top">
+                        smile<br>sparkle<br>shine ♡
+                    </div>
+
+                    <!-- 3 -->
+                    <figure class="polaroid-card p-3">
+                        <span class="tape-top tape-polka" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/suipts.png" alt="Memory 3" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-flower" aria-hidden="true">🌸</span>
+                    </figure>
+
+                    <!-- Nota 2 -->
+                    <div class="scrap-note note-left-mid">
+                        Collect<br>beautiful<br>moments ♡
+                    </div>
+
+                    <!-- 4 -->
+                    <figure class="polaroid-card p-4">
+                        <span class="pin-dot pin-berry" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/sispa.png" alt="Memory 4" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-bear" aria-hidden="true">🧸</span>
+                    </figure>
+
+                    <!-- 5 -->
+                    <figure class="polaroid-card p-5">
+                        <span class="tape-top tape-hearts" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/housemate1.png" alt="Memory 5" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-tulip" aria-hidden="true">🌷</span>
+                    </figure>
+
+                    <!-- 6 -->
+                    <figure class="polaroid-card p-6">
+                        <span class="pin-dot pin-berry" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/housemate2.png" alt="Memory 6" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                    </figure>
+
+                    <!-- 7 -->
+                    <figure class="polaroid-card p-7">
+                        <span class="tape-top tape-craft" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/trio.png" alt="Memory 7" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-berry" aria-hidden="true">🍓</span>
+                    </figure>
+
+                    <!-- 8 -->
+                    <figure class="polaroid-card p-8">
+                        <span class="wire-clip" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/classmate.png" alt="Memory 8" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                    </figure>
+
+                    <!-- 9 -->
+                    <figure class="polaroid-card p-9">
+                        <span class="tape-top tape-polka" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/penggas.png" alt="Memory 9" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-matcha" aria-hidden="true">🍵</span>
+                    </figure>
+
+                    <!-- 10 -->
+                    <figure class="polaroid-card p-10">
+                        <span class="pin-dot pin-berry" aria-hidden="true"></span>
+                        <div class="polaroid-img-wrap">
+                            <img src="images/skgas.png" alt="Memory 10" onload="this.parentElement.classList.add('has-photo')" onerror="this.remove()">
+                        </div>
+                        <span class="mini-sticker sticker-heart" aria-hidden="true">🍓</span>
+                    </figure>
+
+                    <!-- Nota 3 -->
+                    <div class="scrap-note note-bottom-mid">
+                        good days<br>good vibes ♡
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Sitti Nordia Abdul Sakul</p>
+    </footer>
+
+</body>
+</html>

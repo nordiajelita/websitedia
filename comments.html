@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="comments-page">
+
+    <!-- TOP NAVIGATION BAR -->
+    <div class="video-top-header">
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="video.html">My Video</a>
+            <a href="comments.html">Comments</a>
+        </nav>
+    </div>
+
+    <main class="comments-showcase">
+        <div class="comments-top-grid">
+            <!-- LEFT SIDE: MY SOCIAL MEDIA CARD -->
+            <section class="comments-info-panel">
+                <span class="matcha-pill">CONNECT WITH ME</span>
+                <h1>My Social Media</h1>
+                <p class="comments-lead">
+                    Find me around the web or drop a comment right beside this card.
+                </p>
+
+                <div class="berry-divider"></div>
+
+                <div class="social-links-list">
+                    <a href="https://www.instagram.com/matchalofer?gwpx=MTF0NW9hYXNwaHQ3Zw%3D%3D&utm_source=qr"
+                      target="_blank" rel="noopener noreferrer" class="social-link-card">
+                     <span class="social-platform">INSTAGRAM</span>
+                    <span class="social-handle">@matchalofer</span>
+                  </a>
+
+                    <a href="https://https://www.tiktok.com/@penghorlicks?_r=1&_t=ZS-9Bpb28octHN/" 
+                    target="_blank" rel="noopener noreferrer" class="social-link-card">
+                        <span class="social-platform">TIKTOK</span>
+                        <span class="social-handle">@penghorlicks</span>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- RIGHT SIDE: COMMENT FORM CARD -->
+            <section class="comment-form-card">
+                <span class="form-kicker">SHARE YOUR THOUGHTS</span>
+                <h2>Leave Feedback</h2>
+
+                <form id="commentForm">
+                    <div class="form-group">
+                        <label for="visitorName">Name</label>
+                        <input type="text" id="visitorName" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitorGender">Gender</label>
+                        <select id="visitorGender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitorRating">Rating</label>
+                        <select id="visitorRating" required>
+                            <option value="5">★★★★★ (5 / 5)</option>
+                            <option value="4">★★★★☆ (4 / 5)</option>
+                            <option value="3">★★★☆☆ (3 / 5)</option>
+                            <option value="2">★★☆☆☆ (2 / 5)</option>
+                            <option value="1">★☆☆☆☆ (1 / 5)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="visitorFeedback">Feedback</label>
+                        <textarea id="visitorFeedback" rows="4" placeholder="Write your feedback here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="comment-submit-btn">Post Comment</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- COMMENTS LIST SECTION -->
+        <section class="comment-list-card">
+            <div class="comment-list-header">
+                <h2>Recent Comments (<span id="commentCount">0</span>)</h2>
+                <button type="button" id="clearCommentsBtn" class="clear-btn">Clear All</button>
+            </div>
+
+            <div id="commentsList" class="comments-list"></div>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_KEY = "myWebsiteComments_matchaStrawberry_v1";
+        const form = document.getElementById("commentForm");
+        const nameInput = document.getElementById("visitorName");
+        const genderInput = document.getElementById("visitorGender");
+        const ratingInput = document.getElementById("visitorRating");
+        const feedbackInput = document.getElementById("visitorFeedback");
+        const commentsList = document.getElementById("commentsList");
+        const commentCount = document.getElementById("commentCount");
+        const clearBtn = document.getElementById("clearCommentsBtn");
+
+        const defaultComments = [
+            {
+                name: "Aina",
+                gender: "Female",
+                rating: 5,
+                feedback: "Love the matcha and strawberry theme, everything looks so cozy!",
+                time: "Just now"
+            }
+        ];
+
+        function loadComments() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultComments));
+                return defaultComments;
+            }
+            try {
+                return JSON.parse(saved);
+            } catch {
+                return defaultComments;
+            }
+        }
+
+        function saveComments(list) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&")
+                .replace(/</g, "<")
+                .replace(/>/g, ">")
+                .replace(/"/g, """)
+                .replace(/'/g, "'");
+        }
+
+        function formatStars(num) {
+            const count = Math.max(1, Math.min(5, Number(num) || 5));
+            return "★".repeat(count) + "☆".repeat(5 - count);
+        }
+
+        function renderComments() {
+            const list = loadComments();
+            commentCount.textContent = list.length;
+
+            if (list.length === 0) {
+                commentsList.innerHTML = `<p class="empty-comment">No comments yet. Be the first to leave feedback!</p>`;
+                return;
+            }
+
+            commentsList.innerHTML = list
+                .map(item => `
+                    <article class="comment-item">
+                        <div class="comment-meta">
+                            <strong>${escapeHTML(item.name)}</strong>
+                            <span class="comment-badge gender-badge">${escapeHTML(item.gender)}</span>
+                            <span class="comment-badge rating-badge" title="${item.rating} out of 5">${formatStars(item.rating)} (${item.rating}/5)</span>
+                            <small>${escapeHTML(item.time)}</small>
+                        </div>
+                        <p class="comment-text">${escapeHTML(item.feedback)}</p>
+                    </article>
+                `)
+                .join("");
+        }
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const gender = genderInput.value;
+            const rating = Number(ratingInput.value);
+            const feedback = feedbackInput.value.trim();
+
+            if (!name || !gender || !feedback) return;
+
+            const now = new Date().toLocaleString("en-MY", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+            const list = loadComments();
+            list.unshift({ name, gender, rating, feedback, time: now });
+            saveComments(list);
+            renderComments();
+
+            feedbackInput.value = "";
+            feedbackInput.focus();
+        });
+
+        clearBtn.addEventListener("click", () => {
+            saveComments([]);
+            renderComments();
+        });
+
+        renderComments();
+    </script>
+</body>
+</html>
